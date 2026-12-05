@@ -1,0 +1,9 @@
+$ fm-brief.sh t-manual demomanual --mode no-mistakes --pr manual --closes 7
+scaffolded: /var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T//fm-lab.DLEgNG/data/t-manual/brief.md (ship, mode=no-mistakes pr=manual; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+
+--- Definition of done section (closes + manual PR + registered base):
+99:Delivery contract: mode=no-mistakes closes=7 pr=manual
+107:This task closes issue #7: put a plain `Closes #7` line in the PR body you write, because the skipped `pr` step writes no closing reference.
+138:2. Find the PR for your branch first (`gh-axi pr list --head <branch>`). If one exists, update its title and body with `gh-axi pr edit <number> --title '<title>' --body-file <path>`. Otherwise open it with `gh-axi pr create` from the branch the run pushed, ready for review, not a draft.
+146:PR base: `develop`, this project's work branch, not the forge's default branch - start the run with `no-mistakes axi run --base-branch develop` and open the PR with `gh-axi pr create --base develop`.

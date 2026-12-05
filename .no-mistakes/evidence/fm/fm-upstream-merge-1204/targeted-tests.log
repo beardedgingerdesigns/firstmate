@@ -1,0 +1,260 @@
+FM_TEST_BEGIN 2026-12-05T01:50:41Z tests/fm-composer-lib.test.sh family=pure-contract-unit expected_gate_skip=none
+FM_TEST_BEGIN 2026-12-05T01:50:41Z tests/fm-brief.test.sh family=pure-contract-unit expected_gate_skip=none
+ok - fm-brief: scaffolds leave the worker role scope to the launch boundary and keep the secondmate contract
+ok - fm-brief.sh: bash -n succeeds
+/private/var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T/fm-test-run.1NXGDP/w2/tmp/fm-brief.YS8TlM/heredoc-in-substitution.sh:2
+ok - fm-brief.sh: no heredoc is nested inside a command substitution (Bash 3.2 parse-safe)
+ok - fm-brief.sh: --help renders the complete header
+ok - fm-brief.sh: no-mistakes/direct-PR/local-only briefs generate cleanly
+ok - fm-brief.sh: --forge forgejo names tea in Rule 3, the direct-PR DOD, and the draft read-back, marks the delivery contract, and the closed set refuses everything else
+ok - fm-brief.sh: --forge external renders the no-push rule, the review contract, and the adapter, and refuses every impossible shape
+ok - fm-brief.sh: ship --mode is required and closed-set validated
+ok - fm-brief.sh: the explicit ship mode wins over the registered posture
+ok - fm-brief.sh: a registered work branch is the PR base the worker is told
+ok - fm-brief.sh: the PR base command keeps a literal branch name, and an empty base refuses
+ok - fm-brief.sh: --yolo and scout/secondmate --mode are refused, never silently dropped
+ok - fm-brief.sh: faster paths use configured authority without stacked review
+ok - fm-brief.sh: no-mistakes DOD keeps its apostrophe prose and bans --yes outright
+ok - fm-brief.sh: no-mistakes DOD detects a green PR from the drive call, not a status poll
+ok - fm-brief.sh: PR-based done requires a non-draft PR; a deliberate draft declares a wait
+ok - fm-brief.sh: rule 3 names the task's playwright-cli session and output directory in scout and ship briefs
+ok - fm-brief.sh: no-mistakes ask-user findings use one event plus a verbatim snapshot
+ok - fm-brief.sh: ship project-memory wording bounds edits to corrections of wrong information
+ok - fm-brief.sh: --herdr-lab emits the complete hard safety contract
+ok - fm-brief.sh: --herdr-lab uses its quoted Firstmate-owned helper path
+ok - fm-brief.sh: ship and scout scaffolds make omitted Herdr intent fail-visible
+ok - fm-brief.sh: the documented {TASK} and {FIRSTMATE_SPEC} fills cannot corrupt the Herdr safety gate
+ok - fm-brief.sh: Herdr lab contract covers scouts and rejects secondmate misuse
+ok - fm-brief.sh: --no-projects scaffolds a project-less charter and guards misuse
+ok - fm-brief.sh: marked requests preserve material reporting and make child results opt-in
+ok - fm-brief.sh: relative directory inputs ignore CDPATH, render stable absolute charter paths, or fail loudly
+ok - fm-brief.sh: custom pause verb renders in every scaffold
+ok - fm-brief.sh: ship and scout scaffolds declare a validation-round pause once, then hold it
+ok - fm-brief.sh: investigation and visual-review completions load the shared decision policy
+ok - fm-brief.sh: scouts may attest only their own empty inventory through the guarded command
+ok - fm-brief: scout and secondmate code paths still scaffold well-formed briefs
+ok - fm-brief.sh: scout Lavish hosting follows the bootstrap lavish-axi floor
+ok - fm-brief: inbox listing is silent on empty/absent inbox and numerically ordered
+ok - fm-brief: workers end the turn on a decision, wait in one bounded shell command, and never poll
+ok - fm-brief: without config/wait-no-turns the brief and drive text stay as they were
+ok - fm-brief: inbox guidance explains marked synthetic terminators in every scaffold
+ok - fm-brief.sh: the home brief include lands last on ship and scout, verbatim, and fails closed
+ok - fm-brief.sh: --base-branch records the base, targets the PR at it, and is refused where no PR carries it
+ok - fm-brief.sh: --closes renders only when set, names the Closes line under pr=manual, and refuses everything but a positive number
+ok - fm-brief.sh: --branch-prefix omitted defaults every ship mode to fm/<task-id>
+ok - fm-brief.sh: a --branch-prefix override renders identically across every generated section
+ok - fm-brief.sh: an empty --branch-prefix override resolves to a bare <task-id> branch
+ok - fm-brief.sh: --branch-prefix is refused on scout and secondmate scaffolds
+ok - fm-brief.sh: --branch-prefix value is validated against embedded spaces and a leading dash
+Switched to a new branch '$(touch${IFS}/private/var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T/fm-test-run.1NXGDP/w2/tmp/fm-brief.YS8TlM/branch-prefix-shell-safe-marker)brief-branch-safe-g3'
+ok - fm-brief.sh: ref-format-valid shell metacharacters stay literal in generated branch commands
+ok - fm-brief.sh: every crewmate scaffold forbids administering the shared worktree pool
+FM_TEST_END 2026-12-05T01:51:01Z tests/fm-brief.test.sh exit=0 duration_ms=20742 gate_skip=false
+ok - fm_composer_classify_content: a bare shell prompt glyph (>/$/%/#) reads unknown, never empty
+ok - fm_composer_classify_content: stripped unbordered content is unknown except verified agent glyphs
+ok - fm_composer_classify_content: a bare shell prompt carrying a command is not empty
+ok - fm_composer_classify_content: a bare prompt glyph inside a bordered composer box reads empty (claude's own idle composer)
+ok - fm_composer_classify_content: agent prompt glyphs (❯ claude, › codex, ⟩ muse) read empty bordered or bare
+ok - fm_composer_classify_content: an empty composer reads empty
+ok - fm_composer_classify_content: idle matching is limited to proven placeholder positions
+ok - fm_composer_classify_content: idle matching preserves the caller's case mode
+ok - fm_composer_classify_content: real unsubmitted text reads pending (including a popup argument-hint fill)
+ok - matrix: claude's ❯+NBSP row reads empty on every profile in both locales (#1988)
+ok - matrix: a named claude session's titled top rule proves its composer; pi stays unchanged
+ok - matrix: claude's arrow statusline is footer furniture, not a composer holding text
+ok - fm_composer_classify_screen: footer demotion needs a contiguous, glyph-proven pair
+ok - fm_composer_classify_screen: the footer zone holds for boxes, not only separator pairs
+ok - fm_composer_classify_screen: the footer zone only ever refuses, never allows
+ok - fm_composer_extract_selected_content: Claude 2.1.291's marked popup row is not read as the composer
+ok - fm_composer_classify_screen: the popup demotion needs typed slash text and the popup row shape, and never reads empty
+ok - matrix: codex's dim hint is empty when styling proves it, unknown (never pending) when it cannot
+ok - matrix: muse's ⟩ reads empty everywhere and survives losing the styled-glyph signal
+ok - matrix: cursor's reverse-video placeholder remnant reads empty; real typed text stays pending
+ok - matrix: cursor's fully dim placeholder reads empty; typed text stays pending
+ok - matrix: herdr half-block rules bound a bare composer's wrap region
+ok - matrix: omp's status row bounds the bare composer's wrap region
+ok - matrix: codex 0.154's starfield rows are furniture; typed, mixed, and unanchored rows keep their verdicts
+ok - matrix: pi's separated composer needs identity + structure; the blank row alone never proves it
+ok - matrix: a dollar-first pi status footer reads empty; dead shells still refuse
+ok - matrix: opencode's left-bar composer reads empty everywhere and scans the full active run
+ok - matrix: opencode 1.18.31's right-aligned cwd:branch furniture reads empty; left-edge text stays pending
+ok - matrix: opencode's absolute cwd rail on a wide pane reads empty busy and idle; typed text stays pending
+ok - matrix: grok's real oversized titled bottom is empty while typed and unproved panes stay safe
+ok - matrix: claude's titled top rule proves an idle composer empty and a draft pending (#5601, #5558)
+ok - matrix: grok 1.0.44's approval-titled equal-width bottom is empty while typed and unknown titles stay safe
+ok - matrix: grok 1.0.77's Fast-model approval title is empty while typed and unobserved titles stay safe
+ok - matrix: kimi's bordered shell-glyph box reads empty through the shared owner (spawn's fourth copy retired)
+ok - matrix: kimi 2.0.1's status footer is furniture, its typed pointer is provable, and stale boxes stay unknown
+ok - matrix: the real claude-in-zellij --ansi dump reads empty in both locales
+ok - strict posture: blank and unidentified rows are unknown, never injectable empty
+ok - fm_composer_classify_screen: the bare composer's wrap region stays identified; structure breaks it
+ok - fm_composer_classify_screen: a row-leading agent glyph reanchors the live composer
+ok - fm_composer_classify_screen: a lower dead shell invalidates only cursorless stale composers
+ok - fm_composer_classify_screen: cursorless bare wrap regions participate in verdicts
+ok - fm_composer_classify_screen: cursorless containers reject only contiguous unclaimed activity
+ok - fm_composer_classify_screen: the bottom-most candidate wins; stale banners cannot
+ok - fm_composer_classify_screen: incomplete lower structure invalidates stale boxes
+ok - fm_composer_classify_screen: titled bottoms retain full box geometry
+ok - fm_composer_classify_screen: a proven box tolerates a bottom-border cursor
+ok - fm_composer_extract_selected_content: scopes user content and excludes furniture
+ok - fm_composer_queued_enter_verdict: pending + busy returns empty (queued Enter)
+ok - fm_composer_queued_enter_verdict: pending + idle/unknown stays pending
+ok - fm_composer_queued_enter_verdict: only proven pending is converted
+ok - the Claude background-task exit picker stays pending and receives no confirming Enter
+ok - Codex hook review and browser selections do not classify as composer input or empty
+ok - a buried heading or a different last line is not the exit picker
+ok - classifying a Claude picker without a sink preserves its verdict, and release leaves a caller RETURN trap
+ok - picker text quoted above a normal composer is not read as a live picker
+ok - fm_composer_strip_ghost: on kiro, near-gray ghost strips while near-gray real text and a chromatic glyph survive
+ok - fm_composer_strip_ghost: on kiro, palette greys strip while bright, chromatic and theme-remapped indexes survive
+ok - composer widening: the near-gray ceiling, palette greys, and hinted idle row apply on kiro only
+FM_TEST_END 2026-12-05T01:51:04Z tests/fm-composer-lib.test.sh exit=0 duration_ms=23808 gate_skip=false
+FM_TEST_BEGIN 2026-12-05T01:51:05Z tests/fm-watch-open-decisions.test.sh family=watcher-wake-lock expected_gate_skip=none
+1..21
+ok - absent flag emits nothing and does not fold status
+ok - oldest key surfaces once, and independent per-key backoff doubles up to its cap
+ok - keys 1 and 01 receive separate reminders and retain independent bounded backoff
+ok - tasks 1 and 01 receive separate reminders and retain independent bounded backoff
+ok - resolution stops reminders immediately and a later episode starts fresh
+ok - paused waits, verified transfers, and backlog captain holds are exempt
+ok - captain-hold- keys are exempt by prefix while unrelated and prose-only keys still remind
+ok - a structured [until=] date re-arms a relayed hold; prose never does and a malformed one re-arms at once
+ok - an unchanged republish keeps its backoff while a changed verb or note restarts it
+ok - a resolution and same-text reopen between ticks starts a fresh episode across a restart
+ok - a republish keeps its opened time and takes the newest deferral date
+ok - only explicitly keyed records with valid source timestamps are aged
+ok - quiet polls reuse the timed fold and only new status bytes are folded
+watcher: invalid open-decision reminder settings
+watcher: open-decision backoff cap is below threshold
+ok - invalid settings refuse the tick without queueing reminders
+ok - task retirement removes the timed cursor and ends reminders
+ok - the actual watcher wakes and exits on an overdue key without any recorded pane
+ok - an arrived captain-hold date wakes once per task and date, undated and other kinds stay quiet
+ok - a Done captain hold whose date has passed stays quiet
+ok - a re-dated hold fires again on its new date
+ok - a failed backlog read still counts as an attempt
+ok - a hung backlog read is cut off by the time limit
+FM_TEST_COMPLETE
+FM_TEST_END 2026-12-05T01:51:19Z tests/fm-watch-open-decisions.test.sh exit=0 duration_ms=13961 gate_skip=false
+FM_TEST_BEGIN 2026-12-05T01:51:19Z tests/fm-session-start.test.sh family=session-bootstrap expected_gate_skip=none
+ok - follow instructions add exactly one digest line only while the home opts in
+ok - context digest distinguishes ABSENT, empty-but-present, and populated files
+ok - a lock refusal prints a loud read-only banner, skips every mutating step, and still completes the digest
+ok - session start stays read-only when lock ownership cannot be published
+ok - locked session start freezes trace context and lock refusal leaves it unchanged
+ok - concurrent session-lock acquisition admits exactly one live harness
+ok - digest sections are ordered safety-preamble first, live fleet state before curated memory
+ok - the read-once contract is stated once, ahead of the sources it governs
+ok - session start: configured and auto-detected Herdr homes never require tmux
+ok - session start: an absent recorded tmux window relaunches its Pi secondmate exactly once, off the blocking path
+ok - session start: a deferred relaunch is always reported, so the digest's stale endpoint record cannot stand
+ok - session start: inactive reconciliation runs after the digest and retains its durable wake
+ok - session start: an unreachable host delays a reported check, not the digest
+ok - session start: a deferred result the digest outran still reaches the agent as a wake
+ok - session start: a read-only session declares its skipped network checks rather than dropping them
+ok - session start: the tasks-axi compatibility verdict is computed once and reused
+ok - session start: an existing ambiguous Pi process prevents duplicate recovery
+ok - session start: transient tmux unreadability never licenses a relaunch
+ok - session start: the proven bare-shell recovery path remains intact
+ok - session start: a confirmed Herdr husk is closed and relaunched
+ok - status tail is bounded to the configured line count, with the full log path always printed
+ok - status tail lines are capped with a truncation marker while the full log stays reachable
+ok - orphan status logs are printed once with bounded tails
+ok - tmux endpoint liveness is reported per task: alive for a live window, dead for a gone one
+ok - herdr endpoint liveness is reported per task: alive, dead for exit 1, dead for any other probe status
+skip: /proc not readable (the read-death shape needs process ancestry)
+Terminated: 15
+ok - a hung per-task endpoint read hits its configured bound, reports the task, and leaves nothing stuck
+Terminated: 15
+ok - a padded-zero per-read bound falls back to the 10s default instead of removing the bound
+ok - the perl timeout fallback reports a signal death as a nonzero status
+skip: /proc not readable (the digest-death shape needs process ancestry)
+ok - fm-session-start.sh composes the real fm-lock.sh, fm-bootstrap.sh, and fm-wake-drain.sh output verbatim
+ok - locked Pi session start replays leading routine outcomes, preserves the captain barrier, and sweeps only dead leases
+ok - non-Pi session start neither sweeps nor replays Pi branch state
+ok - session start seeds an existing outcome store's absent display tail copy while away, moving no marker
+ok - compatible tasks-axi backlog rendering drops done rows and keeps every in-flight, held, and blocked row
+ok - the startup backlog bound cuts only dispatchable queued rows and discloses the remainder exactly
+ok - manual backlog rendering drops done rows, keeps every held or blocked title line, and bounds the rest
+ok - unavailable or incompatible tasks-axi falls back to compact manual backlog rendering
+ok - an empty fleet reports (none) for in-flight tasks and an absent AFK flag
+ok - session start emits X-mode cadence guidance in the harness supervision block
+ok - next step delegates watcher ownership to the AFK daemon
+ok - next step delegates watcher ownership to the daemon in quiet mode, distinctly from away mode
+ok - the AFK digest reads a quiet record as a present captain holding nothing, and an away record as hold-for-return
+ok - a legacy empty .afk flag (written before mode existed) still reads as away mode
+ok - session start emits exactly one detected harness block and reports Pi extension load state
+ok - session start preserves pi-signed primary identity while applying Pi extension guarantees
+ok - session start rejects stale Pi loaded markers
+ok - session start rejects a Pi watcher generation left in handoff
+ok - session start accepts current Pi markers written before lock acquisition
+ok - session start emits the omp block and reports omp extension load state
+ok - omp diagnostic keeps today's wording for the checkout home and names the establishable cause
+ok - session start accepts current omp markers written before lock acquisition
+ok - session start rejects Pi sessions missing the turn-end guard marker
+ok - session start rejects Pi loaded markers from previous sessions
+ok - the pure-Bash watchdog bounds session start, kills its hung grandchild, and emits the truncation contract
+ok - the portable timeout path force-kills a command that ignores TERM
+ok - a session start inside its budget prints no truncation banner
+ok - the runtime bound leaves enough ancestry headroom for a deeply nested session to take the lock
+ok - the real Codex SessionStart hook chain renders the Codex supervision protocol
+ok - --reemit reprints the digest without repeating startup's mutating sweeps and still drains queued wakes
+ok - --reemit stays under the hook output cap, keeps the safety lines inline, and points to each bulky section
+ok - --reemit prints a supervision command that runs from a home path with a space
+ok - true-start AGENTS baselines stay immutable while every drifted Pi compact re-emits the current contract
+ok - read-only Pi compact refreshes against the rebuilding session identity without mutation
+ok - Codex reset sources do not claim an unavailable instruction-refresh channel
+ok - instruction baselines require SHA-256 and successful startup completion
+ok - --reemit re-verifies lock ownership and keeps repair ownership with whoever holds it
+# fm-session-start.test.sh: all assertions passed
+FM_TEST_END 2026-12-05T01:56:51Z tests/fm-session-start.test.sh exit=0 duration_ms=332272 gate_skip=false
+FM_TEST_BEGIN 2026-12-05T01:56:51Z tests/fm-primary-hook-scope.test.sh family=unclassified expected_gate_skip=none
+ok - shared primary scope is inert for task workers and active for the primary session
+ok - claude command hooks are active in primary sessions and inert in task workers
+env: bash: Bad CPU type in executable
+env: bash: Bad CPU type in executable
+env: bash: Bad CPU type in executable
+{}
+env: bash: Bad CPU type in executable
+not ok - codex primary registration invoked 1 of 5 hook commands
+FM_TEST_END 2026-12-05T01:56:52Z tests/fm-primary-hook-scope.test.sh exit=1 duration_ms=1287 gate_skip=false
+FM_TEST_BEGIN 2026-12-05T01:56:52Z tests/fm-usage-warner.test.sh family=unclassified expected_gate_skip=none
+ok - fm-usage-warner: help and usage plumbing
+ok - usage banners support silent delivery and preserve the default
+ok - fm-usage-warner: an unconfigured home sees no behaviour change
+ok - fm-usage-warner: config parsing keeps only valid directives, including colon-containing ids
+ok - fm-usage-warner: edge-triggered de-dupe crosses once, stays quiet, and re-arms on drop
+ok - fm-usage-warner: tiered thresholds on one window each warn on their own crossing
+ok - fm-usage-warner: a v1 de-dupe record is read without crashing or re-warning
+ok - fm-usage-warner: multiple crossings in one read batch into a single notification
+ok - fm-usage-warner: a repeated directive reports its crossing once
+ok - fm-usage-warner: overlapping checks warn once for one crossing
+ok - fm-usage-warner: a configured but absent window id is silently skipped
+ok - fm-usage-warner: a window missing from one read keeps its crossing recorded
+ok - fm-usage-warner: the read is always strictly read-only
+ok - fm-usage-warner: a schema-6 snapshot resolves the default account lane
+ok - fm-usage-warner: a missing quota-axi is reported once until it changes
+ok - fm-usage-warner: a missing jq is reported by name
+ok - fm-usage-warner: a malformed quota-axi response is reported
+ok - fm-usage-warner: a slow read is bounded and reported as a timeout
+ok - fm-usage-warner: the read bound is cut to fit a lowered FM_CHECK_TIMEOUT
+ok - fm-usage-warner: a watcher bound with no room for a read is recorded as not measured
+ok - fm-usage-warner: an unconfigured invocation never fails on unused environment
+ok - fm-usage-warner: arm refuses without a configured threshold, mirroring the opt-in gate
+ok - fm-usage-warner: arm refuses on a platform with no Notification Center path
+ok - fm-usage-warner: arm writes a bound shim the watcher can run, disarm removes it cleanly
+ok - fm-usage-warner: arm refuses a symlink at the shim path instead of following it
+ok - fm-usage-warner: the armed shim is exactly what the watcher would dispatch
+FM_TEST_END 2026-12-05T01:57:19Z tests/fm-usage-warner.test.sh exit=0 duration_ms=26857 gate_skip=false
+FM_TEST_SUMMARY total=6 failed=1 skipped_gate=0 duration_ms=398688
+FM_TEST_SUMMARY_FAMILY family=pure-contract-unit count=2 duration_ms=44550 failed=0
+FM_TEST_SUMMARY_FAMILY family=session-bootstrap count=1 duration_ms=332272 failed=0
+FM_TEST_SUMMARY_FAMILY family=unclassified count=2 duration_ms=28144 failed=1
+FM_TEST_SUMMARY_FAMILY family=watcher-wake-lock count=1 duration_ms=13961 failed=0
+FM_TEST_SLOWEST rank=1 script=tests/fm-session-start.test.sh duration_ms=332272
+FM_TEST_SLOWEST rank=2 script=tests/fm-usage-warner.test.sh duration_ms=26857
+FM_TEST_SLOWEST rank=3 script=tests/fm-composer-lib.test.sh duration_ms=23808
+FM_TEST_SLOWEST rank=4 script=tests/fm-brief.test.sh duration_ms=20742
+FM_TEST_SLOWEST rank=5 script=tests/fm-watch-open-decisions.test.sh duration_ms=13961
+FM_TEST_SLOWEST rank=6 script=tests/fm-primary-hook-scope.test.sh duration_ms=1287
+exit=1

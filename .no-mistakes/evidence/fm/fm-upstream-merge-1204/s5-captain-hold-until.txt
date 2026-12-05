@@ -1,0 +1,12 @@
+$ fm-captain-hold.sh hold t-until --title "Vendor choice" --reason "Revisit vendor choice" --until 2026-12-03
+t-until
+exit=0
+
+$ fm-tasks-axi.sh list --fields hold_kind,hold_until,held
+count: 1
+tasks[1]{id,state,kind,repo,title,hold_kind,hold_until,held}:
+  t-until,queued,captain,firstmate,Vendor choice,captain,2026-12-03,no
+help[2]:
+  - Run `tasks-axi show <id>` for full notes on a task
+  - Run `tasks-axi ready` to see unblocked queued work
+exit=0

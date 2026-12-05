@@ -1,0 +1,18 @@
+$ fm-brief.sh t-closes demo --mode no-mistakes --closes 42
+scaffolded: /var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T//fm-lab.DLEgNG/data/t-closes/brief.md (ship, mode=no-mistakes; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+
+--- brief.md lines naming closes / registered base develop:
+22:1. First action: create your branch: `git checkout -b fm/t-closes --`
+27:2. Keep project edits inside this worktree; keep proof and scratch output outside it, under `/var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T//fm-lab.DLEgNG/data/t-closes/` or a temporary directory.
+31:   Run every playwright-cli command with `PLAYWRIGHT_CLI_SESSION=t-closes PLAYWRIGHT_MCP_OUTPUT_DIR=/var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T//fm-lab.DLEgNG/data/t-closes/playwright` so its snapshots stay out of the worktree, and run `PLAYWRIGHT_CLI_SESSION=t-closes playwright-cli close` when your browser checks are done.
+33:   `echo "{state} [at=<epoch>]: {one short line}" >> '/var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T//fm-lab.DLEgNG/state/t-closes.status' && { [ ! -e '/var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T//fm-lab.DLEgNG/config/fleet-ledger' ] || '{run-worktree}/bin/fm-fleet-ledger.sh' appended '/var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T//fm-lab.DLEgNG/config' '/var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T//fm-lab.DLEgNG/state/t-closes.status' >/dev/null 2>&1 || true; }`
+57:   For a no-mistakes ask-user gate specifically, escalate all ask-user findings as one event plus one snapshot file, using that same shape even when the gate holds only a single ask-user finding: write only the ask-user findings, verbatim and unparaphrased (id, severity, file, line, description, authority), to `/var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T//fm-lab.DLEgNG/data/t-closes/nm-<run>-findings.txt`, then report the gate with
+58:   `needs-decision [at=<epoch>] [key=nm-<run>-<step>]: ask-user findings=<id1>,<id2>,... file=/var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T//fm-lab.DLEgNG/data/t-closes/nm-<run>-findings.txt`
+60:   A decision or blocker you opened stays open until a `resolved` line carrying its exact key lands; a later `done:` or `working:` line never closes it, even when the answer is what started that work.
+89:Firstmate steers you through durable message files in '/var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T//fm-lab.DLEgNG/state/t-closes.inbox'.
+90:When a terminal message says an instruction is waiting there - and at any natural checkpoint when you are unsure - list them with `find '/var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T//fm-lab.DLEgNG/state/t-closes.inbox' -maxdepth 1 -name '*.msg' 2>/dev/null | sort -V`, read the complete contents of each record (including its final line even when it is not newline-terminated) and act on each message in numeric order, then acknowledge each handled message by moving it: `mv '/var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T//fm-lab.DLEgNG/state/t-closes.inbox'/NNN.msg '/var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T//fm-lab.DLEgNG/state/t-closes.inbox'/handled/`.
+99:Delivery contract: mode=no-mistakes closes=42
+100:Ship branch: fm/t-closes
+105:This task closes issue #42: pass `--closes 42` on every `no-mistakes axi run` that starts a run, including a new run after a failed or cancelled one, because a run started without it drops the closing reference from the PR body.
+140:PR base: `develop`, this project's work branch, not the forge's default branch - start the run with `no-mistakes axi run --base-branch develop` so its rebase, PR, and CI target `develop`.

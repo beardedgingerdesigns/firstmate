@@ -1,0 +1,45 @@
+Merged tree a7ae2ce5 exported to a non-gate lab root; FM_HOME=lab home
+registered SessionStart command: [ -z "${FM_TASK_ID:-}" ] || exit 0; [ -z "${GROK_AGENT:-}${GROK_HOOK_EVENT:-}" ] || exit 0; exec "$CLAUDE_PROJECT_DIR"/bin/fm-sessionstart-run.sh
+
+=== task worker pane (FM_TASK_ID=t-lab) ===
+exit=0 bytes=0
+
+
+=== primary session (FM_TASK_ID unset) ===
+exit=0 bytes=13319
+
+================================================================================
+SESSION START - /var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T//fm-lab.DLEgNG
+================================================================================
+
+LOCK
+--------------------------------------------------------------------------------
+lock acquired: harness pid 11921
+
+HOME ROLE
+--------------------------------------------------------------------------------
+fm-role: user (default)
+
+BOOTSTRAP
+--------------------------------------------------------------------------------
+MISSING: tmux (install: brew install tmux  # or the platform's package manager)
+
+WAKE QUEUE
+--------------------------------------------------------------------------------
+(no queued wakes)
+================================================================================
+SUPERVISION OPERATING INSTRUCTIONS - primary harness: claude
+================================================================================
+Current state:
+- Lock: held by this session; this session owns normal supervision unless away mode says otherwise.
+
+=== primary /compact re-emit ===
+exit=0 bytes=5401
+RE-EMIT CUE: this re-emit prints each bulky section as a pointer to its file, so it
+stays small. Read a pointed file only when this turn needs that section. If the harness
+still saved this output to a file, read that file through its WAKE QUEUE section first.
+
+================================================================================
+SESSION START (CONTEXT RE-EMIT) - /var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T//fm-lab.DLEgNG
+================================================================================
+This session already took the helm at its own startup and has only lost its

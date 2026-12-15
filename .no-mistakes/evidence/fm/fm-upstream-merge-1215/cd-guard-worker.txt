@@ -1,0 +1,8 @@
+# disposable clone of the merge commit at /var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T/tmp.eRiFFkgTU4/fm, lab FM_HOME
+$ FM_TASK_ID='' FM_ROOT_OVERRIDE=/var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T/tmp.eRiFFkgTU4/fm bin/fm-cd-pretool-check.sh --claude --command 'cd /tmp'
+{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[persistent-cd] a persistent top-level directory change in the primary firstmate checkout is blocked; it would move the shell out of the home so a later firstmate-owned command runs inside a project clone. Reach the target without moving the shell - use git -C <dir> or an absolute path on the command itself - or scope the cd to a subshell like (cd <dir> && ...)."}
+exit=2
+$ FM_TASK_ID='ship-1' FM_ROOT_OVERRIDE=/var/folders/ls/1r5g_lgs1h323yrkng7v69zm0000gn/T/tmp.eRiFFkgTU4/fm bin/fm-cd-pretool-check.sh --claude --command 'cd /tmp'
+exit=0
+$ FM_TASK_ID='' bin/fm-cd-pretool-check.sh --claude --command '(cd /tmp && ls)'
+exit=0

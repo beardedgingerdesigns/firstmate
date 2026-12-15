@@ -1,0 +1,11 @@
+$ bin/fm-inbox.sh reply --help
+fm-inbox: usage: fm-inbox.sh reply [--json] [--] <id> <text>... (or: reply [--json] <id> -)
+exit=1
+$ bin/fm-inbox.sh reply n1 --help
+fm-inbox: usage: fm-inbox.sh reply [--json] [--] <id> <text>... (or: reply [--json] <id> -)
+exit=1
+$ bin/fm-inbox.sh reply --bogus n1 hi
+fm-inbox: unknown option for reply: --bogus
+exit=1
+$ find $LAB -path "*repl*" (any reply written?)
+       0

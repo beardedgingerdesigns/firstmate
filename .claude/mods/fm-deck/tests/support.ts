@@ -56,7 +56,6 @@ export function summaryDoc(overrides: Record<string, unknown> = {}): Record<stri
       { id: "tq-inside", hold_bucket: "live", captain_actionable: true },
     ],
     contributions: { captain: [{ task: "ie-accounts", url: "https://github.com/acme/ie/pull/64", kind: "pr" }] },
-    fleet: [{ task_id: "w1", state: "working" }, { task_id: "w2", state: "blocked" }],
     ...overrides,
   };
 }
@@ -86,8 +85,6 @@ export type World = {
 export type WorldOptions = {
   functionHooks?: string | undefined;
   summary?: Record<string, unknown> | undefined;
-  lockSession?: string;
-  beatAgeMs?: number;
   notes?: string[];
   store?: Record<string, unknown>;
 };
@@ -103,8 +100,6 @@ export function world(on: On, options: WorldOptions = {}): World {
   const files = new Map<string, { text: string; mtimeMs: number }>();
   const summary = "summary" in options ? options.summary : summaryDoc();
   if (summary !== undefined) files.set(SUMMARY, { text: JSON.stringify(summary), mtimeMs: NOW - 1000 });
-  files.set(`${STATE}/.lock-session`, { text: `${options.lockSession ?? SESSION}\n`, mtimeMs: NOW - 5000 });
-  files.set(`${STATE}/.last-watcher-beat`, { text: "", mtimeMs: NOW - (options.beatAgeMs ?? 20_000) });
   for (const note of options.notes ?? []) files.set(`${STATE}/inbox/${note}`, { text: "note", mtimeMs: NOW });
   const journal: Journal = { commands: [], toasts: [], statuses: [], opens: [], writes: [], runs: [], prompts: [], copies: [], fsReads: [] };
   let bump = 0;
@@ -172,9 +167,6 @@ export function world(on: On, options: WorldOptions = {}): World {
     return { value: { isCopied: true as const } };
   });
   on("session.id", async () => ({ value: SESSION }));
-  on("session.usage", async () => ({
-    value: { startedAt: NOW - 60_000, context: { window: 200_000, percent: 41 }, rateLimits: [{ kind: "five_hour", percentUsed: 62 }] },
-  }));
   on("session.start", async (_$, e) => ({ cwd: e.cwd }));
   on("session.end", async (_$, e) => ({ sessionId: e.sessionId }));
   on("state.get", async (_$, e, next) => {

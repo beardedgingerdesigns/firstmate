@@ -1,4 +1,4 @@
-// fm-deck under `claude plugin test`: activation, the Deck line and band, and the
+// fm-deck under `claude plugin test`: activation, the Deck band, and the
 // Captain's Call pane's cards, answers, undo, framed prompts, and read-back status.
 import { describe, expect, test } from "claude-code/testing";
 import {
@@ -42,26 +42,13 @@ describe("activation", () => {
   });
 });
 
-describe("Deck line", () => {
-  test("pins counts, monitoring, context, and quota, and labels the window", async ($, on) => {
-    const { journal } = world(on);
+describe("Deck band", () => {
+  test("an active home pins no status line, and names itself in the footer", async ($, on) => {
+    const { journal, clock } = world(on);
     await $.session.start(sessionStart);
-    expect(journal.statuses.at(-1)).toBe(
-      "⚓ firstmate · 3 calls · 1 PR ready · 2 workers (1 blocked) · watch ok · ctx 41% · 5h 62%",
-    );
+    await clock.advance(3000);
+    expect(journal.statuses).toHaveLength(0);
     expect(JSON.stringify(await $.ui.render(sessionMode(["auto"])))).toContain("modes=auto,firstmate");
-  });
-
-  test("says when another session holds the helm, and when monitoring is down", async ($, on) => {
-    const { journal } = world(on, { lockSession: "da567243-584f", beatAgeMs: 12 * 60_000 });
-    await $.session.start(sessionStart);
-    expect(journal.statuses.at(-1)).toBe("⚓ firstmate · helm: another session (da5672…) · ctx 41% · 5h 62%");
-  });
-
-  test("flags stale monitoring while workers run", async ($, on) => {
-    const { journal } = world(on, { beatAgeMs: 12 * 60_000 });
-    await $.session.start(sessionStart);
-    expect(journal.statuses.at(-1)).toContain("watch down 12m");
   });
 
   test("the band shows only when something waits, and yields to a survey", async ($, on) => {
@@ -183,7 +170,7 @@ describe("Captain's Call cards", () => {
     expect(JSON.parse(files.get(link[2]!)!.text).answer).toEqual({ option: "add" });
     await clock.advance(3000);
     expect(journal.toasts).not.toContain("Not sent: firstmate publishes no answer folder");
-    expect(journal.statuses.at(-1)).toContain("3 calls");
+    expect(textOf(await $.ui.render(abovePrompt()))).toContain("3 calls wait on you");
     expect(textOf(await ui.drawn())).toContain("sent: Add the field and fill October");
   });
 

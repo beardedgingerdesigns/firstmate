@@ -1,9 +1,9 @@
 // fm-deck's model, kept free of the engine so Node and `claude plugin test` both run it.
 //
 // It reads the parts of state/home-summary.json the Captain's Call pane and the Deck
-// line draw, turns live captain holds into cards (grouping identical questions and
+// band draw, turns live captain holds into cards (grouping identical questions and
 // linting unclear ones), and builds the exact drop-file name and body, the framed
-// prompts, and the status-line text. docs/fm-deck.md owns the captain-facing contract;
+// prompts, and the band's text. docs/fm-deck.md owns the captain-facing contract;
 // bin/fm-procevent-answer-drop.sh owns the drop-file contract this module writes to,
 // and bin/fm-fleet-snapshot.sh the summary fields it reads.
 
@@ -13,8 +13,6 @@ export const DECK_SOURCE = "fm-deck";
 export const UNDO_MS = 5000;
 /** Summary older than this is flagged as possibly out of date. */
 export const STALE_SUMMARY_MS = 10 * 60 * 1000;
-/** Monitoring counts as healthy while the watcher beat is younger than this (fm-supervision-lib's default grace). */
-export const WATCH_GRACE_MS = 300 * 1000;
 /** A question longer than this lints as unclear. */
 export const LONG_QUESTION_CHARS = 300;
 /** At most this many options get number keys. */
@@ -96,7 +94,6 @@ export function parseSummary(raw: string | undefined): DeckSummary | undefined {
         .filter((p) => p !== null && typeof p === "object" && /^https:\/\//.test(text(p.url)))
         .map((p) => ({ task: text(p.task), url: text(p.url), label: prLabel(text(p.url)) }))
     : [];
-  const fleet = Array.isArray(doc.fleet) ? (doc.fleet as Record<string, unknown>[]) : [];
   const queued = Array.isArray(doc.queued) ? (doc.queued as Record<string, unknown>[]) : [];
   return {
     generatedAt: text(doc.generated_at),
@@ -105,8 +102,6 @@ export function parseSummary(raw: string | undefined): DeckSummary | undefined {
     parked: queued.filter((q) => q !== null && typeof q === "object" && text(q.hold_bucket) !== "" && q.hold_bucket !== "live").length,
     seen,
     prs,
-    workers: fleet.length,
-    blockedWorkers: fleet.filter((w) => w !== null && ["blocked", "failed"].includes(text(w.state))).length,
   };
 }
 
@@ -273,44 +268,6 @@ export function askPrompt(kind: AskKind, card: DeckCard, detail = ""): string {
 export function ageLabel(days: number): string {
   if (days <= 0) return "open today";
   return days === 1 ? "open 1 day" : `open ${days} days`;
-}
-
-/** `5h 62%`-style labels for the session's rate-limit windows. */
-export function rateLimitLabel(kind: string): string {
-  return kind === "five_hour" ? "5h" : kind === "seven_day" ? "7d" : kind === "spend_limit" ? "spend" : kind;
-}
-
-export type DeckLineInput = {
-  summary: DeckSummary | undefined;
-  calls: number;
-  helmOther: string | undefined;
-  watchAgeMs: number | undefined;
-  contextPercent: number | undefined;
-  rateLimits: readonly { kind: string; percentUsed: number }[];
-};
-
-/** The pinned status line; undefined when this is not a firstmate home (no summary). */
-export function deckLine(input: DeckLineInput): string | undefined {
-  if (input.summary === undefined) return undefined;
-  const parts = ["⚓ firstmate"];
-  if (input.helmOther !== undefined) {
-    parts.push(`helm: another session (${input.helmOther.slice(0, 6)}…)`);
-  } else {
-    const s = input.summary;
-    parts.push(input.calls === 1 ? "1 call" : `${input.calls} calls`);
-    if (s.prs.length > 0) parts.push(`${s.prs.length} PR${s.prs.length === 1 ? "" : "s"} ready`);
-    parts.push(`${s.workers} worker${s.workers === 1 ? "" : "s"}${s.blockedWorkers > 0 ? ` (${s.blockedWorkers} blocked)` : ""}`);
-    parts.push(watchLabel(input.watchAgeMs, s.workers));
-  }
-  if (input.contextPercent !== undefined) parts.push(`ctx ${Math.round(input.contextPercent)}%`);
-  for (const limit of input.rateLimits) parts.push(`${rateLimitLabel(limit.kind)} ${Math.round(limit.percentUsed)}%`);
-  return parts.join(" · ");
-}
-
-function watchLabel(ageMs: number | undefined, workers: number): string {
-  if (ageMs !== undefined && ageMs < WATCH_GRACE_MS) return "watch ok";
-  if (workers === 0) return "watch idle";
-  return ageMs === undefined ? "watch down" : `watch down ${Math.round(ageMs / 60000)}m`;
 }
 
 /** The band's parts above the prompt; empty when nothing waits on the captain. */

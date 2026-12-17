@@ -26,8 +26,6 @@ export type DeckSummary = {
   parked: number;
   seen: DeckSeen[];
   prs: DeckPr[];
-  workers: number;
-  blockedWorkers: number;
 };
 
 /** One card: one live question, covering every hold whose question text is identical. */
@@ -61,7 +59,6 @@ export type DeckView = {
   sent: DeckSent[];
   asks: DeckAsk[];
   notes: number;
-  helmOther: string | null;
   session: string;
 };
 

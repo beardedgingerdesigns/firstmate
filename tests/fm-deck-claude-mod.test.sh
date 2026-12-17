@@ -6,7 +6,7 @@
 #     command, skill, agent, or classic hook that could load while
 #     CLAUDE_CODE_ENABLE_FUNCTION_HOOKS is off;
 #   - the pure deck model: card grouping and lint, the question split, the drop-file
-#     name and body the answer-drop adapter reads, the framed prompts, and the Deck line;
+#     name and body the answer-drop adapter reads, the framed prompts, and the band's parts;
 # The adapter accepting source fm-deck is covered by tests/fm-procevent-answer-drop.test.sh.
 # The engine-bound behavior runs under tests/fm-deck-claude-mod-plugin.test.sh.
 set -u
@@ -115,12 +115,8 @@ check(status([{ file: "x-one-1.json", holdId: "x-one", status: "resolved", reaso
 check(m.cardStatus(cards[0], sent, [], [{ file: "x-one-1.json", holdId: "x-one", status: "rejected", reason: "question-changed" }], "s").answered === false, "a rejected answer can be answered again");
 check(m.cardStatus(cards[0], [{ ...sent[0], fingerprint: fp(2) }], [], [], "s").text === "", "a reworded hold forgets the old answer");
 
-// Deck line and band.
-const summary = { generatedAt: "", inbox: "", decisions: [], seen: [], prs: [{ task: "t", url: "https://github.com/a/b/pull/64", label: "PR #64" }], workers: 4, blockedWorkers: 1 };
-const line = m.deckLine({ summary, calls: 3, helmOther: undefined, watchAgeMs: 1000, contextPercent: 41.2, rateLimits: [{ kind: "five_hour", percentUsed: 62 }] });
-check(line === "⚓ firstmate · 3 calls · 1 PR ready · 4 workers (1 blocked) · watch ok · ctx 41% · 5h 62%", \`line \${line}\`);
-check(m.deckLine({ summary: undefined, calls: 0, helmOther: undefined, watchAgeMs: undefined, contextPercent: undefined, rateLimits: [] }) === undefined, "no summary, no line");
-check(m.deckLine({ summary: { ...summary, workers: 0 }, calls: 0, helmOther: undefined, watchAgeMs: undefined, contextPercent: undefined, rateLimits: [] }).includes("watch idle"), "idle watch");
+// Deck band.
+const summary = { generatedAt: "", inbox: "", decisions: [], seen: [], prs: [{ task: "t", url: "https://github.com/a/b/pull/64", label: "PR #64" }] };
 check(m.bandParts(0, [], 0).length === 0, "empty band");
 check(m.bandParts(1, summary.prs, 2).join(" · ") === "1 call waits on you · PR #64 ready · 2 notes from AIOS", "band text");
 
@@ -137,18 +133,17 @@ const parsed = m.parseSummary(JSON.stringify({
   ],
   answers_seen: [{ file: "a-b-1.json", hold_id: "a-b", status: "resolved", reason: null }],
   contributions: { captain: [{ task: "a-b", url: "https://github.com/a/b/pull/7" }] },
-  fleet: [{ state: "failed" }, { state: "working" }],
 }));
 check(parsed.decisions[0].fingerprint === fp(1) && parsed.decisions[0].ageDays === 3, "decision fields");
 check(parsed.parked === 3, \`parked counted \${parsed.parked} from queued\`);
 check(m.buildCards(parsed.decisions).length === 1, "a worker status decision became a card");
-check(parsed.seen[0].status === "resolved" && parsed.prs[0].label === "PR #7" && parsed.blockedWorkers === 1, "summary fields");
+check(parsed.seen[0].status === "resolved" && parsed.prs[0].label === "PR #7", "summary fields");
 check(m.parseSummary("not json") === undefined && m.parseSummary("{}") === undefined, "non-summary text");
 console.log("model-ok");
 JS
   out=$(run_node "$TMP_ROOT/model.mjs" 2>&1) || fail "deck model: $out"
   assert_contains "$out" "model-ok" "deck model check did not complete"
-  pass "the deck model groups, parks, and lints cards, writes the adapter's exact drop file, frames non-answers as prompts, and builds the Deck line"
+  pass "the deck model groups, parks, and lints cards, writes the adapter's exact drop file, frames non-answers as prompts, and builds the band's text"
 }
 
 test_plugin_shape

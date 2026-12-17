@@ -1,0 +1,114 @@
+PASS session up: band, footer label and personal status bar drawn
+
+--- screen: active home, 8s (2+ polls) after open ---
+                                                                                                 │                                                            ✕
+ ▐▛███▛█   Claude Code v2.1.351                                                                  │2 waiting · 0 parked
+▝▜██████▀  Haiku 5.5 · Claude Ultra                                                              │● tonequest  ○ demo-site
+ ▝▝   ▝▝   ~/.no-mistakes/worktrees/d2386019607f/01MA2JP8KMY4QZKYXE7AZHSVD0                      │────────────────────────────────────────────────────────────
+                                                                                                 │tonequest · open 2 days
+▎ Talk with Claude out loud · /voice call                                                        │Add "The Inside" field to issues?
+                                                                                                 │If nothing: October ships without it.
+                                                                                                 │[ Add the field  ← recommended ]
+                                                                                                 │[ Skip it ]
+                                                                                                 │[ Use your rec ] [ Later… ] [ Explain ] [ Not mine ] [ Type… ]
+                                                                                                 │[ Full question ]
+                                                                                                 │────────────────────────────────────────────────────────────
+                                                                                                 │p: ◂ 1 of 2 n: ▸ list from 18:03
+                                                                                                 │Ready for you: PR #64 [ Open ] [ Copy link ]
+2 calls wait on you · PR #64 ready [ Calls ] [ Open PR #64 ]                                 [-] │
+                                                                             ◐ medium · /effort  │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ Try "fix typecheck errors"
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  PERSONAL-STATUS-BAR (synthetic statusLine command)                                                                                                 firstmate
+  ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents
+PASS old line absent
+PASS band follows live change
+
+--- screen: watcher stale, other helm, workers blocked, 3rd call, 1 note ---
+                                                                                                 │                                                            ✕
+ ▐▛███▛█   Claude Code v2.1.351                                                                  │3 waiting · 0 parked
+▝▜██████▀  Haiku 5.5 · Claude Ultra                                                              │● tonequest  ○ demo-site  ○ demo-three
+ ▝▝   ▝▝   ~/.no-mistakes/worktrees/d2386019607f/01MA2JP8KMY4QZKYXE7AZHSVD0                      │────────────────────────────────────────────────────────────
+                                                                                                 │tonequest · open 2 days
+▎ Talk with Claude out loud · /voice call                                                        │Add "The Inside" field to issues?
+                                                                                                 │If nothing: October ships without it.
+                                                                                                 │[ Add the field  ← recommended ]
+                                                                                                 │[ Skip it ]
+                                                                                                 │[ Use your rec ] [ Later… ] [ Explain ] [ Not mine ] [ Type… ]
+                                                                                                 │[ Full question ]
+                                                                                                 │────────────────────────────────────────────────────────────
+                                                                                                 │p: ◂ 1 of 3 n: ▸ list from 18:04
+                                                                                                 │Ready for you: PR #64 [ Open ] [ Copy link ]
+3 calls wait on you · PR #64 ready · 1 note from AIOS [ Calls ] [ Open PR #64 ]              [-] │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ Try "fix typecheck errors"
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  PERSONAL-STATUS-BAR (synthetic statusLine command)                                                                                                 firstmate
+  ⏵⏵ auto mode on (shift+tab to cycle)
+PASS old line still absent after state changes
+PASS personal status bar still drawn
+PASS pane: pick 1 shows pending
+
+--- screen: /calls then key 1 ---
+                                                                                                 │                                                            ✕
+ ▐▛███▛█   Claude Code v2.1.351                                                                  │3 waiting · 0 parked
+▝▜██████▀  Haiku 5.5 · Claude Ultra                                                              │● tonequest  ○ demo-site  ○ demo-three
+ ▝▝   ▝▝   ~/.no-mistakes/worktrees/d2386019607f/01MA2JP8KMY4QZKYXE7AZHSVD0                      │────────────────────────────────────────────────────────────
+                                                                                                 │tonequest · open 2 days
+▎ Talk with Claude out loud · /voice call                                                        │Add "The Inside" field to issues?
+                                                                                                 │If nothing: October ships without it.
+                                                                                                 │Sending: Add the field (u to undo)
+                                                                                                 │[ Undo ] [ Later… ] [ Explain ] [ Not mine ] [ Full question ]
+                                                                                                 │────────────────────────────────────────────────────────────
+                                                                                                 │p: ◂ 1 of 3 n: ▸ list from 18:04
+                                                                                                 │Ready for you: PR #64 [ Open ] [ Copy link ]
+3 calls wait on you · PR #64 ready · 1 note from AIOS [ Calls ] [ Open PR #64 ]              [-] │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  PERSONAL-STATUS-BAR (synthetic statusLine command)                                                                                                 firstmate
+  ⏵⏵ auto mode on
+PASS undo: nothing written
+PASS second pick writes one answer file
+tq-inside-1797530671147.json {"hold_id":"tq-inside","question_fingerprint":"1111111111111111111111111111111111111111111111111111111111111111","answer":{"option":"add"},"answered_at":"2026-12-17T18:04:31Z","source":"fm-deck"}
+
+PASS Esc closes the pane
+PASS after /clear: band and footer label back
+PASS after /clear: old line absent
+
+--- screen: after /clear ---
+ ▐▛███▛█   Claude Code v2.1.351
+▝▜██████▀  Haiku 5.5 · Claude Ultra
+ ▝▝   ▝▝   ~/.no-mistakes/worktrees/d2386019607f/01MA2JP8KMY4QZKYXE7AZHSVD0
+▎ Talk with Claude out loud · /voice call
+❯ /clear
+3 calls wait on you · PR #64 ready · 1 note from AIOS [ Calls ] [ Open PR #64 ]                                                                             [-]
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  PERSONAL-STATUS-BAR (synthetic statusLine command)                                                                                                 firstmate
+  ⏵⏵ auto mode on (shift+tab to cycle)
+PASS /calls reopens after /clear, remembering the sent answer
+
+--- screen: /calls after /clear ---
+                                                                                                 │                                                            ✕
+ ▐▛███▛█   Claude Code v2.1.351                                                                  │3 waiting · 0 parked
+▝▜██████▀  Haiku 5.5 · Claude Ultra                                                              │● tonequest  ○ demo-site  ○ demo-three
+ ▝▝   ▝▝   ~/.no-mistakes/worktrees/d2386019607f/01MA2JP8KMY4QZKYXE7AZHSVD0                      │────────────────────────────────────────────────────────────
+                                                                                                 │tonequest · open 2 days
+▎ Talk with Claude out loud · /voice call                                                        │Add "The Inside" field to issues?
+                                                                                                 │If nothing: October ships without it.
+❯ /clear                                                                                         │sent: Add the field
+                                                                                                 │[ Later… ] [ Explain ] [ Not mine ] [ Full question ]
+                                                                                                 │────────────────────────────────────────────────────────────
+                                                                                                 │p: ◂ 1 of 3 n: ▸ list from 18:04
+                                                                                                 │Ready for you: PR #64 [ Open ] [ Copy link ]
+3 calls wait on you · PR #64 ready · 1 note from AIOS [ Calls ] [ Open PR #64 ]              [-] │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  PERSONAL-STATUS-BAR (synthetic statusLine command)                                                                                                 firstmate
+  ⏵⏵ auto mode on
+PASS old line never in the whole raw terminal stream
+failures: 0

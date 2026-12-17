@@ -1,0 +1,26 @@
+PASS session up: band, footer label and personal status bar drawn
+
+--- screen: active home, 8s (2+ polls) after open ---
+                                                                                                 │                                                            ✕
+ ▐▛███▛█   Claude Code v2.1.351                                                                  │2 waiting · 0 parked
+▝▜██████▀  Haiku 5.5 · Claude Ultra                                                              │● tonequest  ○ demo-site
+ ▝▝   ▝▝   ~/.no-mistakes/worktrees/d2386019607f/01MA2JP8KMY4QZKYXE7AZHSVD0                      │────────────────────────────────────────────────────────────
+                                                                                                 │tonequest · open 2 days
+▎ Talk with Claude out loud · /voice call                                                        │Add "The Inside" field to issues?
+                                                                                                 │If nothing: October ships without it.
+                                                                                                 │sent: Add the field
+                                                                                                 │[ Later… ] [ Explain ] [ Not mine ] [ Full question ]
+                                                                                                 │────────────────────────────────────────────────────────────
+                                                                                                 │p: ◂ 1 of 2 n: ▸ list from 18:04
+                                                                                                 │Ready for you: PR #64 [ Open ] [ Copy link ]
+2 calls wait on you · PR #64 ready [ Calls ] [ Open PR #64 ]                                 [-] │
+                                                                             ◐ medium · /effort  │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ Try "create a util logging.py that…"
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ fm-deck: ⚓ firstmate · 2 calls · 1 PR ready · 2 workers (1 blocked) · watch ok · 7d 47%
+  PERSONAL-STATUS-BAR (synthetic statusLine command)                                                                                                 firstmate
+  ⏵⏵ auto mode on (shift+tab to cycle) · ← for agents
+PASS control: old line IS drawn before the change
+PASS control: raw stream contains the anchor
+failures: 0

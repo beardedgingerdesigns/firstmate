@@ -76,7 +76,7 @@ test_plugin_suites() {
     printf '%s\n' "$report" >&2
     fail "Claude Code $CLAUDE_VERSION reported fm-deck mod plugin test failures"
   }
-  pass "Claude Code $CLAUDE_VERSION runs the fm-deck mod's plugin test suite clean: opt-in gate, Deck line and band, cards, drop-file publish, undo, framed prompts, and read-back status"
+  pass "Claude Code $CLAUDE_VERSION runs the fm-deck mod's plugin test suite clean: opt-in gate, Deck band, cards, drop-file publish, undo, framed prompts, and read-back status"
 }
 
 test_validate_strict

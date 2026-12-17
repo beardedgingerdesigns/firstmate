@@ -1,4 +1,4 @@
-// fm-deck for Claude Code: the Captain's Call decisions pane and the Deck line.
+// fm-deck for Claude Code: the Captain's Call decisions pane and the Deck band.
 //
 // Like firstmate-calm, Claude Code may load this module through its rollout flag or
 // `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS`, but every handler requires that variable to equal
@@ -26,7 +26,6 @@ import {
   cardStatus,
   cleanLabel,
   deckHome,
-  deckLine,
   dropFileBody,
   dropFileName,
   dropTempName,
@@ -50,7 +49,6 @@ const view = atom({ plugin: "fm-deck", key: "view" } as const, {
   sent: [],
   asks: [],
   notes: 0,
-  helmOther: null,
   session: "",
 } as DeckView);
 
@@ -58,7 +56,6 @@ const view = atom({ plugin: "fm-deck", key: "view" } as const, {
 let activation: Promise<boolean> | undefined;
 let home = "";
 let summaryMtime = -1;
-let lastLine: string | undefined;
 let openedUnasked = false;
 let poller: { cancel(): void } | undefined;
 let pending: { timer: { cancel(): void }; publish: () => Promise<void> } | undefined;
@@ -98,7 +95,7 @@ async function loadRecords<T extends { at: number }>($: EngineInterface, key: st
   }
 }
 
-/** One poll: re-read what changed, redraw readers, and refresh the status line. */
+/** One poll: re-read what changed, and redraw readers. */
 async function poll($: EngineInterface): Promise<void> {
   const state = `${home}/state`;
   let current = await read($, view);
@@ -122,36 +119,13 @@ async function poll($: EngineInterface): Promise<void> {
   } catch {
     notes = 0;
   }
-  const holder = (await readText($, `${state}/.lock-session`))?.trim() ?? "";
-  const helmOther = holder !== "" && current.session !== "" && holder !== current.session ? holder : null;
   if (
     JSON.stringify(summary) !== JSON.stringify(current.summary) ||
-    notes !== current.notes ||
-    helmOther !== current.helmOther
+    notes !== current.notes
   ) {
-    await update($, view, (v): DeckView => ({ ...v, summary, notes, helmOther }));
+    await update($, view, (v): DeckView => ({ ...v, summary, notes }));
   }
   const calls = summary === null ? 0 : buildCards(summary.decisions).length;
-  const now = await $.clock.now();
-  const beat = await mtime($, `${state}/.last-watcher-beat`);
-  let usage: Awaited<ReturnType<EngineInterface["session"]["usage"]>> | undefined;
-  try {
-    usage = await $.session.usage();
-  } catch {
-    usage = undefined;
-  }
-  const line = deckLine({
-    summary: summary ?? undefined,
-    calls,
-    helmOther: helmOther ?? undefined,
-    watchAgeMs: beat === undefined ? undefined : Math.max(0, now - beat),
-    contextPercent: usage?.context.percent,
-    rateLimits: usage?.rateLimits ?? [],
-  });
-  if (line !== lastLine) {
-    lastLine = line;
-    $.ui.status(line);
-  }
   // Open the pane unasked once per session when live calls appear; the engine seats an
   // unasked pane only where it can dock beside the transcript and otherwise waits.
   if (calls > 0 && !openedUnasked) {
@@ -163,7 +137,6 @@ async function poll($: EngineInterface): Promise<void> {
 /** Send any pending pick, then reload the view's session and records and re-read the summary. */
 async function restore($: EngineInterface): Promise<void> {
   summaryMtime = -1;
-  lastLine = undefined;
   await flush($);
   const now = await $.clock.now();
   const session = await $.session.id().catch(() => "");

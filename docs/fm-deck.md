@@ -1,7 +1,7 @@
-# fm-deck: Captain's Call and the Deck line
+# fm-deck: Captain's Call and the Deck band
 
 fm-deck is a Claude Code mod for a firstmate session.
-It adds Captain's Call, a pane for answering pending captain decisions one card at a time, and the Deck line, a status line and band that show what waits on the captain.
+It adds Captain's Call, a pane for answering pending captain decisions one card at a time, and the Deck band, which shows what waits on the captain.
 This page is for operators who turn it on and need to know what it shows, what each key does, and how an answer reaches firstmate.
 
 ## Enabling it
@@ -69,17 +69,7 @@ Firstmate handles it under its own captain-hold rules.
 The pane keeps its own record of what it sent and asked, so a `/clear` or restart keeps those statuses.
 A request queued in a session that ended before firstmate read it shows "asked firstmate in an earlier session" with `s` to resend.
 
-## Deck line
-
-With a summary present, fm-deck pins one status line, for example:
-
-`⚓ firstmate · 3 calls · 1 PR ready · 4 workers (1 blocked) · watch ok · ctx 41% · 5h 62%`
-
-- Calls count the live cards.
-- Workers and the blocked count (blocked or failed) come from the summary's `fleet`.
-- `watch ok` means `state/.last-watcher-beat` changed in the last five minutes; otherwise it reads `watch down Nm` while workers exist, or `watch idle` when none do.
-- Context and rate-limit percentages are the session's own usage.
-- When `state/.lock-session` names another session, the counts give way to `helm: another session (<id>…)`.
+## Deck band
 
 The footer's mode list gains a `firstmate` label, so the window names itself.
 
@@ -88,7 +78,7 @@ Its `d` key opens Captain's Call and `o` opens the pull request; it gives way to
 
 ## What it reads and never does
 
-fm-deck polls every three seconds and reads only `state/home-summary.json`, `state/.lock-session`, `state/.last-watcher-beat`, the names in `state/inbox/`, and the session's usage.
+fm-deck polls every three seconds and reads only `state/home-summary.json` and the names in `state/inbox/`.
 It never runs a `bin/fm-*` script, never merges, never closes or answers a call itself, never speaks as the captain, and never answers a permission check.
 Display changes leave what the model reads and what the transcript stores untouched.
 
